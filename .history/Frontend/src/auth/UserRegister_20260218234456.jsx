@@ -1,0 +1,30 @@
+import React from 'react';
+import '../assets/auth.css';
+import { Link } from 'react-router-dom';
+import axios from 'axios';
+
+export default function UserRegister() {
+
+  const handleSubmit = async (e) => {
+    e.preventDefault() ;
+  }
+
+  return (
+    <div className="auth-container">
+      <div className="auth-box">
+        <div className="auth-title">User Register</div>
+        <div className="auth-subtitle">Join our community and enjoy fresh meals</div>
+        <form className="auth-form">
+          <input className="auth-input" type="text" placeholder="Full Name" required />
+          <input className="auth-input" type="email" placeholder="Email" required />
+          <input className="auth-input" type="password" placeholder="Password" required />
+          <button className="auth-btn" type="submit">Register</button>
+        </form>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', alignItems: 'center' }}>
+          <Link className="auth-link" to="/user/login">Already have an account? Login</Link>
+          <Link className="auth-link" to="/food-partner/register">Register as food-partner</Link>
+        </div>
+      </div>
+    </div>
+  );
+}

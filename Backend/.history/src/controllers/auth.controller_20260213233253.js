@@ -1,0 +1,5 @@
+const userModel = require ( '../models/user.model.js' ) ;
+
+async function registerUSer ( req , res ) {
+    const { username , password , email } = req.body ;
+}

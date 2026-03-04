@@ -1,0 +1,133 @@
+/* Video Reel Container */
+.video-reel-container {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+/* Bottom Bar Container */
+.bottom-bar-container {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+}
+
+/* Reel Item */
+.reel-item {
+  height: 100vh;
+  position: relative;
+  scroll-snap-align: start;
+}
+
+/* Video Player */
+.video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Top Overlay */
+.top-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+  color: white;
+  z-index: 1;
+}
+
+/* Visit Store Button */
+.visit-store-btn {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: background 0.3s;
+}
+
+.visit-store-btn:hover {
+  background: #ff5252;
+}
+
+.visit-store-btn:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Food Description */
+.food-description {
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #fff9f9;
+  max-width: 300px;
+  word-wrap: break-word;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .bottom-bar-container {
+    left: 12px;
+    bottom: 12px;
+    max-width: 280px;
+  }
+
+  .top-overlay {
+    padding: 15px;
+  }
+
+  .visit-store-btn {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .video-description {
+    font-size: 16px;
+  }
+
+  .food-description {
+    padding: 10px 14px;
+    font-size: 13px;
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bottom-bar-container {
+    left: 8px;
+    bottom: 8px;
+    max-width: 250px;
+  }
+
+  .top-overlay {
+    padding: 10px;
+  }
+
+  .visit-store-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .video-description {
+    font-size: 14px;
+  }
+
+  .food-description {
+    padding: 8px 12px;
+    font-size: 12px;
+    max-width: 250px;
+  }
+}

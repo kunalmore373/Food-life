@@ -1,0 +1,45 @@
+const userModel = require ( '../models/user.model.js' ) ;
+const bcrypt = require ( 'bcrypt' ) ;
+const jwt = require ( 'jsonwebtoken' ) ;
+
+async function registerUser ( req , res ) {
+    const { username , password , email } = req.body ;
+
+    const hashedPassword = await bcrypt.hash ( password , 10 ) ; 
+
+    const user = userModel.findOne ( { email } ) ; 
+    if ( user ) {
+        return res.status ( 400 ).json ( { message : "Something went wrong" } ) ;
+    }
+
+    const newUser = await userModel.create ({
+        username , 
+        email, 
+        password : hashedPassword 
+    })
+
+    const token = jwt.sign ( { id : newUser._id} , "m3NHfYS2W0cpV67KjwcjJ/y9fO4CdRDiG1/a9uo+f2I=" ) ;
+    res.cookie ("token" , token ) ;
+    res.status ( 201 ).json ( { message : "User registered successfully" , 
+        user :{
+            id : user._id ,
+            email : user.email ,
+            username : user.username 
+        }
+    } ) ;
+}
+
+async function loginUser ( req , res ) {
+    const { email , password } = req.body ;
+    const user = await userModel.findOne ({ email }) ;
+
+    if ( !user ) {
+        
+    }
+}
+
+
+module.exports = {
+    registerUser,
+    loginUser
+}

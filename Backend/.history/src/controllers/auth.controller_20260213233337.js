@@ -1,0 +1,10 @@
+const userModel = require ( '../models/user.model.js' ) ;
+
+async function registerUSer ( req , res ) {
+    const { username , password , email } = req.body ;
+
+    const user = userModel.findOne ( { email } ) ; 
+    if ( user ) {
+        return res.status ( 400 ).json ( { message : "Some" } ) ;
+    }
+}

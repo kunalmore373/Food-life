@@ -1,0 +1,23 @@
+import React from 'react';
+import '../assets/auth.css';
+import { Link } from 'react-router-dom';
+
+export default function PartnerRegister() {
+  return (
+    <div className="auth-container">
+      <div className="auth-box">
+        <div className="auth-title">Food Partner Register</div>
+        <form className="auth-form">
+          <input className="auth-input" type="text" name="name" placeholder="Full Name" required />
+          <input className="auth-input" type="tel" name="phone" placeholder="Phone Number" required />
+          <input className="auth-input" type="email" name="email" placeholder="Email" required />
+          <input className="auth-input" type="password" name="password" placeholder="Password" required />
+          <input className="auth-input" type="password" name="confirmPassword" placeholder="Confirm Password" required />
+          <textarea className="auth-input" name="address" placeholder="Address" rows="3" required />
+          <button className="auth-btn" type="submit">Register</button>
+        </form>
+        <Link className="auth-link" to="/partner/login">Already have an account? Login</Link>
+      </div>
+    </div>
+  );
+}

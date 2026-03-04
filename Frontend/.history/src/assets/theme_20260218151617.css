@@ -1,0 +1,29 @@
+:root {
+  --color-bg-light: #f9f9f9;
+  --color-bg-dark: #181818;
+  --color-text-light: #222;
+  --color-text-dark: #f9f9f9;
+  --color-primary: #4f8cff;
+  --color-border: #e0e0e0;
+  --color-input-bg-light: #fff;
+  --color-input-bg-dark: #232323;
+  --color-input-border: #cccccc;
+  --border-radius: 8px;
+  --transition: 0.2s;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--color-bg-dark);
+    --color-text: var(--color-text-dark);
+    --color-input-bg: var(--color-input-bg-dark);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg: var(--color-bg-light);
+    --color-text: var(--color-text-light);
+    --color-input-bg: var(--color-input-bg-light);
+  }
+}
