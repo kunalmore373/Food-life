@@ -1,0 +1,223 @@
+import React, { useState, useEffect, useRef } from 'react';
+import './home.css';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+
+
+const Home = () => {
+  const navigate = useNavigate();
+
+  const [videos, setVideos] = useState([]);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [likes, setLikes] = useState({});
+  const [saves, setSaves] = useState({});
+  const [comments, setComments] = useState({});
+  const containerRef = useRef(null);
+
+  // Fetch videos from backend API
+  useEffect(() => {
+    const source = axios.CancelToken.source();
+
+    const fetchVideos = async () => {
+      try {
+        setLoading(true);
+        const response = await axios.get('http://localhost:3000/api/food/', {
+          withCredentials: true,
+          cancelToken: source.token,
+        });
+
+        if (response.data && response.data.foodItems) {
+          const mapped = response.data.foodItems.map((item) => ({
+            _id: item._id,
+            src: item.video,
+            description: item.description || '',
+            storeName: item.foodPartner?.businessName || item.foodPartner?.name || 'Unknown Store',
+            partnerName: item.foodPartner?.name || item.foodPartner?.email || 'Partner',
+            partnerDescription: item.foodPartner?.description || '',
+            foodPartnerId: item.foodPartner?._id || null,
+          }));
+          console.log('Fetched videos:', mapped.map(v => ({id: v._id, src: v.src}))); // debug
+          setVideos(mapped);
+          setError(null);
+        } else {
+          setVideos([]);
+        }
+      } catch (err) {
+        if (axios.isCancel(err)) return;
+        console.error('Error fetching videos:', err.response?.data || err.message);
+        setError(err.response?.data?.message || 'Failed to load videos.');
+        setVideos([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchVideos();
+    return () => source.cancel('Component unmounted');
+  }, []);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || videos.length === 0) return;
+
+    // Use IntersectionObserver for more reliable visibility detection
+    const observer = new IntersectionObserver(
+      (entries) => {
+        let maxRatio = 0;
+        let visibleIndex = 0;
+        
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio > maxRatio) {
+            maxRatio = entry.intersectionRatio;
+            visibleIndex = parseInt(entry.target.dataset.index, 10);
+          }
+        });
+        
+        if (maxRatio > 0) {
+          setCurrentIndex(visibleIndex);
+        }
+      },
+      { threshold: [0, 0.25, 0.5, 0.75, 1], root: container }
+    );
+
+    const items = container.querySelectorAll('.reel-item');
+    items.forEach((item) => observer.observe(item));
+
+    return () => observer.disconnect();
+  }, [videos]);
+
+ 
+
+  const currentVideo = videos[currentIndex];
+
+  const handleVisitStore = () => {
+    if (!currentVideo) return;
+    console.log(`Visiting store: ${currentVideo.storeName}`);
+    // Navigate to store page or open modal
+    if (currentVideo.foodPartnerId) navigate(`/food-partner/${currentVideo.foodPartnerId}`);
+  };
+
+  const handleLike = () => {
+    const videoId = currentVideo._id;
+    const isLiked = likes[videoId];
+    setLikes(prev => ({
+      ...prev,
+      [videoId]: !isLiked
+    }));
+  };
+
+  const handleSave = () => {
+    const videoId = currentVideo._id;
+    const isSaved = saves[videoId];
+    setSaves(prev => ({
+      ...prev,
+      [videoId]: !isSaved
+    }));
+  };
+
+  const handleCommentClick = () => {
+    console.log('Open comments modal');
+  };
+
+  if (loading) {
+    return <div className="loading">Loading videos...</div>;
+  }
+
+  if (error) {
+    return <div className="error">{error}</div>;
+  }
+
+  if (videos.length === 0) {
+    return <div className="empty">No videos available.</div>;
+  }
+  return (
+    <div className="video-reel-container" ref={containerRef}>
+      {videos.map((video, index) => (
+        <ReelItem
+          key={video._id}
+          video={video}
+          isActive={index === currentIndex}
+          data-index={index}
+        />
+      ))}
+      <div className="bottom-bar-container">
+        <div className="food-description">
+          Description: {currentVideo.description}
+        </div>
+        <button className="visit-store-btn" onClick={handleVisitStore}>Visit Store</button>
+      </div>
+    </div>
+  );
+};
+
+const ReelItem = ({ video, isActive, ...props }) => {
+  const videoRef = useRef(null);
+
+  // Play/pause based on isActive prop directly
+  useEffect(() => {
+    const videoElement = videoRef.current;
+    if (!videoElement) return;
+
+    if (isActive) {
+      videoElement.play().catch(err => {
+        console.error('Play failed:', err.message);
+      });
+    } else {
+      videoElement.pause();
+      videoElement.currentTime = 0; // Reset video to beginning when not active
+    }
+  }, [isActive]);
+
+  return (
+    <div className="reel-item" {...props}>
+      <video
+        ref={videoRef}
+        src={video.src}
+        crossOrigin="anonymous"
+        preload="metadata"
+        muted
+        loop
+        playsInline
+        onCanPlay={() => {
+          if (isActive) {
+            videoRef.current.play().catch(err => console.error('Play failed:', err));
+          }
+        }}
+        onError={(e) => {
+          const err = videoRef.current?.error;
+          console.error('Video load error:', { id: video._id, src: video.src, mediaError: err, event: e });
+        }}
+        onLoadedMetadata={() => {
+          try { console.log('Video metadata loaded', { id: video._id, src: video.src, duration: videoRef.current?.duration }); } catch (e) {}
+        }}
+        className="video-player"
+        aria-label={`Video for ${video.storeName}`}
+      />
+      <TopOverlay video={video} />
+    </div>
+  );
+};
+
+const TopOverlay = ({ video }) => {
+  const handleVisitStore = () => {
+    // Navigate to store page or open modal
+    console.log(`Visiting store: ${video.storeName}`);
+  };
+
+  return (
+    <div className="top-overlay">
+      {/* <button
+        className="visit-store-btn"
+        onClick={handleVisitStore}
+        aria-label={`Visit ${video.storeName} store`}
+        tabIndex={0}
+      >
+        Visit Store
+      </button> */}
+    </div>
+  );
+};
+
+export default Home;

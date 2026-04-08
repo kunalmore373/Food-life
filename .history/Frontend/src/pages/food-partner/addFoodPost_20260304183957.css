@@ -1,0 +1,12 @@
+/* 
+ * Add Food Post Form Styles
+ * Mobile-first responsive design
+ * Uses theme.css variables (see integration notes below)
+ */
+
+/* Integration with theme.css:
+ * This component uses the following theme variables:
+ * - --color-primary, --color-primary-contrast, --color-primary-dark
+ * - --card-bg, --color-text, --color-text-secondary
+ * - --color-input-bg, --color-border
+ * - --border-radius, --transition, --box-shadow

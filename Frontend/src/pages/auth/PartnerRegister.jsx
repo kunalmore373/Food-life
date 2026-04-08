@@ -1,15 +1,17 @@
 import React from 'react';
 import '../../assets/auth.css';
 import { Link } from 'react-router-dom';
-import axios from 'axios'; // Importing axios for making API calls
-import { useNavigate } from 'react-router-dom'; // Importing useNavigate for programmatic navigation after registration
+import axiosInstance from '../../api/axios';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 export default function PartnerRegister() {
 
-  const navigate = useNavigate(); // Initialize useNavigate hook
+  const navigate = useNavigate();
+  const { setFoodPartner } = useAuth();
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    // Extract form values
     const name = e.target.name.value;
     const businessName = e.target.businessName.value;
     const phone = e.target.phone.value;
@@ -17,21 +19,17 @@ export default function PartnerRegister() {
     const password = e.target.password.value;
     const address = e.target.address.value;
     try {
-      // Make API call to register the partner to the backend
-      const response = await axios.post("http://localhost:3000/api/auth/foodpartner/register", {
+      const response = await axiosInstance.post("/auth/foodpartner/register", {
         name,
         businessName,
         phone,
         email,
         password,
         address
-      }, {
-        withCredentials: true // Include credentials for cookie handling if needed
       });
       alert("Partner registered successfully!");
-      console.log(response.data);
-      // Navigate to partner login page after successful registration
-      navigate("/create-food"); // Navigate to partner dashboard after successful registration
+      setFoodPartner(response.data.foodPartner);
+      navigate("/create-food");
     } catch (error) {
       console.error(error);
       alert("Registration failed: " + (error.response?.data?.message || error.message));

@@ -1,28 +1,29 @@
 import React from 'react';
 import '../../assets/auth.css';
 import { Link } from 'react-router-dom';
-import axios from 'axios';// Importing axios for making API calls
-import { useNavigate } from 'react-router-dom'; // Importing useNavigate for programmatic navigation after registration
+import axiosInstance from '../../api/axios';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 export default function UserLogin() {
 
-  const navigate = useNavigate();// Initialize useNavigate hook
-
+  const navigate = useNavigate();
+  const { setUser } = useAuth();
+  
   const handleSubmit = async (e) => {
     e.preventDefault();
     const email = e.target.email.value;
     const password = e.target.password.value;
 
     try {
-      const response = await axios.post("http://localhost:3000/api/auth/user/login", {
+      const response = await axiosInstance.post("/auth/user/login", {
         email: email,
         password: password
-      }, {
-        withCredentials: true // Include credentials for cookie handling if needed
       });
       alert("Login successful!");
-      console.log(response.data);
-      navigate("/"); // Navigate to user dashboard after successful login
+      setUser(response.data.user);
+      navigate("/");
+
     } catch (error) {
       console.error(error);
       alert("Login failed: " + (error.response?.data?.message || error.message));

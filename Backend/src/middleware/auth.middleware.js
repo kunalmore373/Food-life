@@ -2,6 +2,8 @@ const foodPartnerModel = require('../models/foodpartner.model');
 const userModel = require ( '../models/user.model') ;
 const jwt = require('jsonwebtoken');
 
+const JWT_SECRET = process.env.JWT_SECRET ;
+
 async function foodPartnerAuth ( req , res , next ) {
     const token = req.cookies.token ;
 
@@ -10,7 +12,7 @@ async function foodPartnerAuth ( req , res , next ) {
     }
 
     try{
-        const decoded = jwt.verify ( token , "m3NHfYS2W0cpV67KjwcjJ/y9fO4CdRDiG1/a9uo+f2I=" ) ;
+        const decoded = jwt.verify ( token , JWT_SECRET ) ;
 
         const foodPartner = await foodPartnerModel.findById ( decoded.id ) ;
 
@@ -35,11 +37,11 @@ async function foodUserAuth ( req , res , next ) {
     }
 
     try{
-        const decoded = jwt.verify (token , "m3NHfYS2W0cpV67KjwcjJ/y9fO4CdRDiG1/a9uo+f2I=" ) ;
-        const user = userModel.findById ( decoded._id) ;
+        const decoded = jwt.verify (token , JWT_SECRET ) ;
+        const user = await userModel.findById ( decoded.id ) ;
         
         if ( !user ){
-            return res.status ( 401 ).json ({ message : "Unauthiorized" }) ;
+            return res.status ( 401 ).json ({ message : "Unauthorized" }) ;
         }
         else {
             req.user = user ;

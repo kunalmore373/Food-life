@@ -1,26 +1,26 @@
 import React from 'react';
 import '../../assets/auth.css';
 import { Link } from 'react-router-dom';
-import axios from 'axios'; // Importing axios for making API calls
-import { useNavigate } from 'react-router-dom'; // Importing useNavigate for programmatic navigation after registration
+import axiosInstance from '../../api/axios';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 export default function PartnerLogin() {
-  const navigate = useNavigate(); // Initialize useNavigate hook
+  const navigate = useNavigate();
+  const { setFoodPartner } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const email = e.target.email.value;
     const password = e.target.password.value;
     try {
-      const response = await axios.post("http://localhost:3000/api/auth/foodpartner/login", {
+      const response = await axiosInstance.post("/auth/foodpartner/login", {
         email: email,
         password: password
-      }, {
-        withCredentials: true // Include credentials for cookie handling if needed
       });
       alert("Login successful!");
-      console.log(response.data);
-      navigate("/create-food"); // Navigate to partner dashboard after successful login
+      setFoodPartner(response.data.foodPartner);
+      navigate("/create-food");
     } catch (error) {
       console.error(error);
       alert("Login failed: " + (error.response?.data?.message || error.message));

@@ -17,6 +17,10 @@ const foodSchema = new mongoose.Schema ({
         type : mongoose.Schema.Types.ObjectId ,
         ref : "FoodPartner" ,
         required : true
+    },
+    likesCount : {
+        type : Number ,
+        default : 0
     }
 } , { timestamps : true } ) ;
 

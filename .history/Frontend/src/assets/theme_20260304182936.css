@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&display=swap');
+
+:root {
+  --font-family: 'Josefin Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --blue-50: #eaf4ff;
+  --blue-100: #d7ecff;
+  --blue-200: #bfe0ff;
+  --blue-400: #6aa8ff;
+  --blue-500: #4f8cff;
+  --blue-700: #285fb3;
+
+  --color-primary: var(--blue-500);
+  --color-primary-contrast: #ffffff;
+  --color-primary-dark: var(--blue-700);
+
+  --color-bg-light: #f6fbff;
+  --color-bg-dark: linear-gradient(180deg, #04243d 0%, #071527 100%);
+  --card-bg-light: #ffffff;
+  --card-bg-dark: #0e1622;
+
+  --color-text-light: #05204a;
+  --color-text-dark: #e6f2ff;
+
+  --color-input-bg-light: #ffffff;
+  --color-input-bg-dark: #12202b;
+
+  --color-border-light: #e6f3ff;
+  --color-border-dark: #213041;
+
+  /* faint backgrounds (cards, stats) */
+  --color-faint-bg-light: rgba(0,0,0,0.03);
+  --color-faint-bg-dark: rgba(255,255,255,0.05);
+  --color-faint-bg: var(--color-faint-bg-light);
+
+  /* muted/secondary text colors for use in components like profile
+     adapts automatically to light/dark mode via the media queries */
+  --color-text-secondary-light: rgba(0,0,0,0.6);
+  --color-text-secondary-dark: rgba(230,242,255,0.6);
+  --color-text-secondary: var(--color-text-secondary-light);
+
+  /* muted/secondary text colors for use in components like profile
+     adapts automatically to light/dark mode via the media queries */
+  --color-text-secondary-light: rgba(0,0,0,0.6);
+  --color-text-secondary-dark: rgba(230,242,255,0.6);
+  --color-text-secondary: var(--color-text-secondary-light);
+
+  --border-radius: 10px;
+  --transition: 0.18s;
+  --box-shadow: 0 8px 30px rgba(32,58,86,0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--color-bg-dark);
+    --color-text: var(--color-text-dark);
+    --color-input-bg: var(--color-input-bg-dark);
+    --color-border: var(--color-border-dark);
+    --card-bg: var(--card-bg-dark);
+    --color-text-secondary: var(--color-text-secondary-dark);
+    --color-faint-bg: var(--color-faint-bg-dark);
+  }
+} 
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg: var(--color-bg-light);
+    --color-text: var(--color-text-light);
+    --color-input-bg: var(--color-input-bg-light);
+    --color-border: var(--color-border-light);
+    --card-bg: var(--card-bg-light);
+    --color-text-secondary: var(--color-text-secondary-light);
+    --color-faint-bg: var(--color-faint-bg-light);
+  }
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background var(--transition), color var(--transition);
+}
